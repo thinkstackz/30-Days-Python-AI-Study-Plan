@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day Python & AI Study Plan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161d;
+    --bg3: #1a1e27;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #e8eaf0;
+    --muted: #7a7f8e;
+    --faint: #3a3e4a;
+    --green: #1fc98a;
+    --blue: #4fa3f7;
+    --purple: #9b7ff7;
+    --amber: #f5b942;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .hero {
+    padding: 3rem 2rem 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--green); }
+  .hero p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-stat .num {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Progress */
+  .progress-section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .prog-label { font-size: 12px; color: var(--muted); min-width: 140px; }
+  .prog-bar-bg {
+    flex: 1;
+    height: 4px;
+    background: var(--border2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .prog-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .prog-pct {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--green);
+    min-width: 32px;
+    text-align: right;
+  }
+
+  /* Filters */
+  .filters {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .f-btn {
+    font-family: var(--font-body);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border2);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .f-btn:hover { border-color: var(--border2); color: var(--text); }
+  .f-btn.active { background: rgba(31,201,138,0.12); color: var(--green); border-color: rgba(31,201,138,0.3); }
+  .f-btn.p2.active { background: rgba(79,163,247,0.12); color: var(--blue); border-color: rgba(79,163,247,0.3); }
+  .f-btn.p3.active { background: rgba(155,127,247,0.12); color: var(--purple); border-color: rgba(155,127,247,0.3); }
+  .f-btn.p4.active { background: rgba(245,185,66,0.12); color: var(--amber); border-color: rgba(245,185,66,0.3); }
+
+  /* Main content */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 4rem;
+  }
+
+  /* Phase header */
+  .phase-hdr {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 2rem 0 1rem;
+  }
+  .phase-hdr:first-child { margin-top: 0; }
+  .ph-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .ph-text { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .ph-line { flex: 1; height: 0.5px; background: var(--border); }
+  .ph-days { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  /* Day card */
+  .day-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .day-card:hover { border-color: var(--border2); }
+  .day-card.done { opacity: 0.6; }
+  .day-card.done .day-num { color: var(--green); }
+
+  .day-hdr {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+  }
+  .day-hdr:hover { background: rgba(255,255,255,0.02); }
+  .day-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--faint);
+    min-width: 42px;
+    transition: color 0.2s;
+  }
+  .day-title { font-size: 14px; color: var(--text); flex: 1; }
+  .done-check {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .done-check input { cursor: pointer; accent-color: var(--green); }
+  .day-hrs { font-size: 11px; color: var(--faint); margin: 0 4px; }
+  .chev {
+    font-size: 9px;
+    color: var(--faint);
+    transition: transform 0.2s;
+    user-select: none;
+  }
+  .chev.open { transform: rotate(90deg); }
+
+  /* Day body */
+  .day-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 0.5px solid var(--border);
+  }
+  .day-body.open { display: block; }
+  .sec-lbl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 14px 0 7px;
+  }
+  .task-ul { list-style: none; }
+  .task-ul li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .task-ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--faint);
+    font-size: 10px;
+    top: 5px;
+  }
+  .links-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .lnk {
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border2);
+    color: var(--blue);
+    text-decoration: none;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .lnk:hover { background: rgba(79,163,247,0.1); border-color: rgba(79,163,247,0.3); }
+  .tip {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--bg3);
+    border-left: 2px solid var(--border2);
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">// personalised roadmap</div>
+  <h1>30-Day <em>Python</em> &amp;<br>AI Study Plan</h1>
+  <p>From zero Python to AI-ready in 30 days — 3 hours per day. Covers Python fundamentals, data structures &amp; algorithms, machine learning, and building real AI projects.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><span class="num">30</span><span class="lbl">Days</span></div>
+    <div class="hero-stat"><span class="num">3 hrs</span><span class="lbl">Per Day</span></div>
+    <div class="hero-stat"><span class="num">4</span><span class="lbl">Phases</span></div>
+    <div class="hero-stat"><span class="num">50+</span><span class="lbl">Problem Links</span></div>
+  </div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-row">
+    <span class="prog-label" id="prog-label">0 / 30 days completed</span>
+    <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog-fill" style="width:0%"></div></div>
+    <span class="prog-pct" id="prog-pct">0%</span>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="f-btn active" onclick="filterPhase('all',this)">All 30 Days</button>
+  <button class="f-btn" onclick="filterPhase('1',this)">Phase 1 – Python</button>
+  <button class="f-btn p2" onclick="filterPhase('2',this)">Phase 2 – DS&amp;A</button>
+  <button class="f-btn p3" onclick="filterPhase('3',this)">Phase 3 – AI/ML</button>
+  <button class="f-btn p4" onclick="filterPhase('4',this)">Phase 4 – Projects</button>
+</div>
+
+<div class="content" id="days-container"></div>
+
+<script>
+const days = [
+  { phase:'1', day:1, title:'Python setup & basics', tasks:['Install Python 3.12 + VS Code + Python extension','Learn variables, data types (int, float, str, bool, None)','Print, input, type conversion','Write 5 mini programs: temperature converter, simple calculator, greet user'], links:[{l:'Python Install',u:'https://www.python.org/downloads/'},{l:'CS50P Lecture 0',u:'https://cs50.harvard.edu/python/2022/weeks/0/'},{l:'W3Schools Python Basics',u:'https://www.w3schools.com/python/python_intro.asp'}], tip:'💡 Type every piece of code yourself. Never copy-paste. Muscle memory matters.' },
+  { phase:'1', day:2, title:'Conditionals, Loops & Strings', tasks:['if / elif / else logic','for loops and while loops','String indexing, slicing, f-strings, methods','Solve: FizzBuzz, reverse a string, count vowels in a sentence'], links:[{l:'CS50P Lecture 1',u:'https://cs50.harvard.edu/python/2022/weeks/1/'},{l:'HackerRank – Python Easy',u:'https://www.hackerrank.com/domains/python'},{l:'LeetCode – FizzBuzz 412',u:'https://leetcode.com/problems/fizz-buzz/'}], tip:'💡 Strings are immutable. Practice f-strings daily — they appear in every Python job interview.' },
+  { phase:'1', day:3, title:'Functions & Scope', tasks:['Define functions, parameters, return values','Default arguments, *args, **kwargs','Variable scope: local vs global','Build: Fibonacci function, tip calculator function'], links:[{l:'CS50P Lecture 2',u:'https://cs50.harvard.edu/python/2022/weeks/2/'},{l:'Python Functions – Real Python',u:'https://realpython.com/defining-your-own-python-function/'},{l:'HackerRank – Write a function',u:'https://www.hackerrank.com/challenges/write-a-function/problem'}], tip:'💡 Keep functions small — one function = one job. This is the foundation of clean code.' },
+  { phase:'1', day:4, title:'Lists & Tuples', tasks:['List operations: append, insert, remove, pop, sort, reverse','List slicing and comprehensions','Tuples and when to use them vs lists','Solve: find max/min without built-ins, remove duplicates from a list'], links:[{l:'Python Lists – W3Schools',u:'https://www.w3schools.com/python/python_lists.asp'},{l:'List Comprehension – Real Python',u:'https://realpython.com/list-comprehension-python/'},{l:'LeetCode – Two Sum',u:'https://leetcode.com/problems/two-sum/'}], tip:'💡 List comprehension is Pythonic and elegant. Learn it well — interviewers love it.' },
+  { phase:'1', day:5, title:'Dictionaries & Sets', tasks:['Dictionary CRUD: create, read, update, delete','Iterating over keys, values, items','Set operations: union, intersection, difference','Build: word frequency counter, phone book program'], links:[{l:'Dicts – Real Python',u:'https://realpython.com/python-dicts/'},{l:'LeetCode – Valid Anagram',u:'https://leetcode.com/problems/valid-anagram/'},{l:'LeetCode – Two Sum (dict approach)',u:'https://leetcode.com/problems/two-sum/'}], tip:'💡 Dictionaries are O(1) lookup — they solve 30% of interview problems. Master them now.' },
+  { phase:'1', day:6, title:'File I/O & Error Handling', tasks:['Read and write files (open, with, read, write, readlines)','try / except / finally / raise','Custom exceptions','Project: read a CSV manually, count rows, write results to a new file'], links:[{l:'CS50P Lecture 6',u:'https://cs50.harvard.edu/python/2022/weeks/6/'},{l:'File Handling – W3Schools',u:'https://www.w3schools.com/python/python_file_handling.asp'},{l:'Exception Handling – Real Python',u:'https://realpython.com/python-exceptions/'}], tip:'💡 Always use the "with" statement for file handling — it auto-closes files even if errors occur.' },
+  { phase:'1', day:7, title:'OOP – Classes & Objects', tasks:['Classes, __init__, self, attributes, methods','Create a BankAccount class with deposit/withdraw','Understand encapsulation','Design a Student class with grades management'], links:[{l:'OOP – Real Python',u:'https://realpython.com/python3-object-oriented-programming/'},{l:'CS50P Lecture 8',u:'https://cs50.harvard.edu/python/2022/weeks/8/'},{l:'HackerRank OOP',u:'https://www.hackerrank.com/domains/python?filters%5Bsubdomains%5D%5B%5D=py-classes'}], tip:'💡 OOP concepts come up in system design interviews. Understand them deeply, not just syntactically.' },
+  { phase:'1', day:8, title:'OOP – Inheritance & Polymorphism', tasks:['Inheritance: parent and child classes','super() method, method overriding','Polymorphism in practice','Build: Animal → Dog, Cat hierarchy with different speak() behaviors'], links:[{l:'Inheritance – Real Python',u:'https://realpython.com/inheritance-composition-python/'},{l:'W3Schools – Python Inheritance',u:'https://www.w3schools.com/python/python_inheritance.asp'}], tip:'💡 Ask yourself: "Is-a" → inheritance. "Has-a" → composition.' },
+  { phase:'1', day:9, title:'Modules, Libraries & APIs', tasks:['Import standard library modules: math, random, datetime, os','pip install, virtual environments (venv)','Install and use requests library','Mini project: fetch a joke from a public API'], links:[{l:'Python Modules – W3Schools',u:'https://www.w3schools.com/python/python_modules.asp'},{l:'requests library docs',u:'https://requests.readthedocs.io/en/latest/'},{l:'venv guide – Real Python',u:'https://realpython.com/python-virtual-environments-a-primer/'}], tip:'💡 Virtual environments keep each project isolated. Always use them. Always.' },
+  { phase:'1', day:10, title:'Python Revision + Mini Project', tasks:['Revise Days 1–9: write 3 programs from memory','Build a To-Do List CLI app using lists, dicts, and file saving','Solve 3 easy problems on HackerRank Python domain','Review: where you struggled → revisit that topic'], links:[{l:'HackerRank Python Domain',u:'https://www.hackerrank.com/domains/python'},{l:'LeetCode – Easy Python',u:'https://leetcode.com/problemset/?difficulty=EASY&page=1'},{l:'SkillRack',u:'https://www.skillrack.com/faces/candidate/chooseProgramme.xhtml'}], tip:'💡 Revision day = most important day. You build 30% of skill here, not during initial learning.' },
+  { phase:'2', day:11, title:'Big O Notation & Arrays', tasks:['Understand Time & Space complexity: O(1), O(n), O(log n), O(n²)','Array operations and their complexities','Solve: Contains Duplicate, Best Time to Buy/Sell Stock','Watch NeetCode Big O video (30 min)'], links:[{l:'Big O Cheat Sheet',u:'https://www.bigocheatsheet.com/'},{l:'LeetCode – Contains Duplicate',u:'https://leetcode.com/problems/contains-duplicate/'},{l:'LeetCode – Buy/Sell Stock',u:'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/'},{l:'NeetCode Big O Video',u:'https://www.youtube.com/watch?v=BgLTDT03QtU'}], tip:'💡 Big O is the language interviewers speak. Every answer must include time/space complexity.' },
+  { phase:'2', day:12, title:'Strings & Hashing', tasks:['String manipulation techniques','Hash maps / sets for O(1) lookup','Solve: Valid Anagram, Group Anagrams, Longest Substring Without Repeating Characters'], links:[{l:'LeetCode – Valid Anagram',u:'https://leetcode.com/problems/valid-anagram/'},{l:'LeetCode – Group Anagrams',u:'https://leetcode.com/problems/group-anagrams/'},{l:'LeetCode – Longest Substring',u:'https://leetcode.com/problems/longest-substring-without-repeating-characters/'}], tip:'💡 Anytime you need "have I seen this before?" — use a hash set. O(1) lookup saves you.' },
+  { phase:'2', day:13, title:'Two Pointers & Sliding Window', tasks:['Two pointer technique: left + right moving toward each other','Sliding window: expand/shrink a window over an array','Solve: Valid Palindrome, 3Sum, Maximum Subarray (Kadane\'s Algorithm)'], links:[{l:'LeetCode – Valid Palindrome',u:'https://leetcode.com/problems/valid-palindrome/'},{l:'LeetCode – 3Sum',u:'https://leetcode.com/problems/3sum/'},{l:'LeetCode – Maximum Subarray',u:'https://leetcode.com/problems/maximum-subarray/'},{l:'NeetCode Sliding Window',u:'https://www.youtube.com/watch?v=jM2dhDPYMQM'}], tip:'💡 Two pointers and sliding window solve most array/string problems in O(n). Learn these cold.' },
+  { phase:'2', day:14, title:'Stacks & Queues', tasks:['Stack: LIFO using Python lists','Queue: FIFO using collections.deque','Solve: Valid Parentheses, Min Stack, Daily Temperatures'], links:[{l:'LeetCode – Valid Parentheses',u:'https://leetcode.com/problems/valid-parentheses/'},{l:'LeetCode – Min Stack',u:'https://leetcode.com/problems/min-stack/'},{l:'LeetCode – Daily Temperatures',u:'https://leetcode.com/problems/daily-temperatures/'}], tip:'💡 Valid Parentheses is asked in 80% of coding rounds. Solve it so well you can code it in 2 mins.' },
+  { phase:'2', day:15, title:'Recursion & Binary Search', tasks:['Understand recursion: base case, recursive case, call stack','Binary Search on sorted arrays: O(log n)','Solve: Binary Search, Search in Rotated Sorted Array, Merge Sort'], links:[{l:'LeetCode – Binary Search',u:'https://leetcode.com/problems/binary-search/'},{l:'LeetCode – Search Rotated Array',u:'https://leetcode.com/problems/search-in-rotated-sorted-array/'},{l:'Recursion – Real Python',u:'https://realpython.com/python-recursion/'}], tip:'💡 Binary search is everywhere — not just sorted arrays. Think O(log n) whenever possible.' },
+  { phase:'2', day:16, title:'Linked Lists', tasks:['Implement singly linked list from scratch in Python','Traversal, insertion, deletion','Solve: Reverse Linked List, Middle of Linked List, Linked List Cycle (Floyd\'s Algorithm)'], links:[{l:'LeetCode – Reverse Linked List',u:'https://leetcode.com/problems/reverse-linked-list/'},{l:'LeetCode – Middle of Linked List',u:'https://leetcode.com/problems/middle-of-the-linked-list/'},{l:'LeetCode – Linked List Cycle',u:'https://leetcode.com/problems/linked-list-cycle/'}], tip:'💡 Draw linked list problems on paper before coding. Visualising pointer manipulation prevents bugs.' },
+  { phase:'2', day:17, title:'Trees & Binary Search Trees', tasks:['Tree structure: root, node, leaf, height','BFS (level-order traversal) using a queue','DFS (inorder, preorder, postorder) using recursion','Solve: Max Depth of Binary Tree, Validate BST, Invert Binary Tree'], links:[{l:'LeetCode – Max Depth Binary Tree',u:'https://leetcode.com/problems/maximum-depth-of-binary-tree/'},{l:'LeetCode – Validate BST',u:'https://leetcode.com/problems/validate-binary-search-tree/'},{l:'LeetCode – Invert Binary Tree',u:'https://leetcode.com/problems/invert-binary-tree/'}], tip:'💡 Trees are the most common DS in top-company interviews. Know BFS vs DFS and when to use each.' },
+  { phase:'2', day:18, title:'Sorting Algorithms', tasks:['Understand Bubble, Selection, Insertion Sort (O(n²))','Implement Merge Sort and Quick Sort (O(n log n))','Python\'s sorted() internals (Timsort)','Solve: Sort Colors, Kth Largest Element in an Array'], links:[{l:'VisuAlgo Sorting',u:'https://visualgo.net/en/sorting'},{l:'LeetCode – Sort Colors',u:'https://leetcode.com/problems/sort-colors/'},{l:'LeetCode – Kth Largest Element',u:'https://leetcode.com/problems/kth-largest-element-in-an-array/'}], tip:'💡 Use VisuAlgo to watch sorting algorithms animate. Visual learning = 3× faster understanding.' },
+  { phase:'2', day:19, title:'Dynamic Programming – Intro', tasks:['Understand memoization vs tabulation','Top-down (recursive + cache) vs bottom-up approach','Solve: Climbing Stairs, Coin Change, House Robber, Longest Common Subsequence'], links:[{l:'LeetCode – Climbing Stairs',u:'https://leetcode.com/problems/climbing-stairs/'},{l:'LeetCode – Coin Change',u:'https://leetcode.com/problems/coin-change/'},{l:'LeetCode – House Robber',u:'https://leetcode.com/problems/house-robber/'},{l:'NeetCode DP playlist',u:'https://www.youtube.com/watch?v=73r3KWiEvyk'}], tip:'💡 DP problems follow patterns. Learn the pattern, not each problem individually.' },
+  { phase:'2', day:20, title:'DSA Revision + Mock Interview', tasks:['Solve 5 LeetCode problems timed (25 min each): mix of easy and medium','Do 1 mock interview on Pramp (free)','Revise Big O for all data structures','Make a cheat sheet: DS → when to use it → Python implementation'], links:[{l:'Pramp – Free Mock Interviews',u:'https://www.pramp.com/'},{l:'NeetCode 150 Roadmap',u:'https://neetcode.io/roadmap'},{l:'LeetCode Explore',u:'https://leetcode.com/explore/learn/'}], tip:'💡 Timed practice is the most important skill. The algorithm is 40% of the interview — explaining it is 60%.' },
+  { phase:'3', day:21, title:'NumPy & Pandas', tasks:['NumPy: arrays, indexing, broadcasting, math ops','Pandas: Series, DataFrame, read_csv, groupby, describe, dropna','Practice: load the Titanic dataset, explore it, find survival rate by gender'], links:[{l:'NumPy Quickstart',u:'https://numpy.org/doc/stable/user/quickstart.html'},{l:'Pandas Getting Started',u:'https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html'},{l:'Titanic Dataset – Kaggle',u:'https://www.kaggle.com/competitions/titanic/data'},{l:'Kaggle Pandas Course',u:'https://www.kaggle.com/learn/pandas'}], tip:'💡 Every data science/AI job uses Pandas daily. Spend extra time here — it pays off immediately.' },
+  { phase:'3', day:22, title:'Matplotlib & Data Visualisation', tasks:['Line plots, bar charts, scatter plots, histograms with Matplotlib','Seaborn for beautiful statistical charts','EDA on the Titanic dataset','Create a visual story: 5 charts telling insights from data'], links:[{l:'Matplotlib Tutorial',u:'https://matplotlib.org/stable/tutorials/index.html'},{l:'Seaborn Tutorial',u:'https://seaborn.pydata.org/tutorial.html'},{l:'Kaggle – Data Visualisation',u:'https://www.kaggle.com/learn/data-visualization'}], tip:'💡 "Here\'s a chart" is junior. "This shows X because Y" is senior. Learn to narrate your data.' },
+  { phase:'3', day:23, title:'Machine Learning – Core Concepts', tasks:['Supervised vs Unsupervised vs Reinforcement Learning','Train/Test split, overfitting, underfitting','Linear Regression from scratch using NumPy','scikit-learn: fit, predict, score — predict house prices'], links:[{l:'Kaggle ML Course',u:'https://www.kaggle.com/learn/intro-to-machine-learning'},{l:'scikit-learn Getting Started',u:'https://scikit-learn.org/stable/getting_started.html'},{l:'StatQuest ML Playlist',u:'https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF'}], tip:'💡 StatQuest is the best ML explainer on the planet. Watch with pen and paper.' },
+  { phase:'3', day:24, title:'Classification & Evaluation', tasks:['Logistic Regression, Decision Tree, Random Forest, KNN with scikit-learn','Evaluation metrics: accuracy, precision, recall, F1, confusion matrix','Project: predict Titanic survival using Random Forest (aim for 80%+ accuracy)'], links:[{l:'scikit-learn Classification',u:'https://scikit-learn.org/stable/supervised_learning.html'},{l:'Kaggle Titanic Notebook',u:'https://www.kaggle.com/code/alexisbcook/titanic-tutorial'},{l:'Kaggle ML Course',u:'https://www.kaggle.com/learn/intro-to-machine-learning'}], tip:'💡 Accuracy alone lies. Always check F1 score — it balances precision and recall.' },
+  { phase:'3', day:25, title:'Neural Networks & Deep Learning Intro', tasks:['Understand: neurons, layers, activation functions, forward/backward pass','Build your first neural network with TensorFlow/Keras','Train on MNIST digit dataset (handwritten digits)','Understand: epochs, batch size, loss, optimizer'], links:[{l:'TensorFlow Getting Started',u:'https://www.tensorflow.org/tutorials/quickstart/beginner'},{l:'3Blue1Brown Neural Networks',u:'https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi'},{l:'Kaggle Deep Learning Course',u:'https://www.kaggle.com/learn/intro-to-deep-learning'}], tip:'💡 Watch 3Blue1Brown\'s neural network series before touching any code. Visual intuition first, code second.' },
+  { phase:'3', day:26, title:'Generative AI & LLMs – Concepts', tasks:['Understand Transformers at a high level (attention mechanism)','What are LLMs: GPT, BERT, Claude — how they work conceptually','Prompt engineering: zero-shot, few-shot, chain-of-thought','Use OpenAI or Anthropic API to build a simple Q&A chatbot'], links:[{l:'Andrej Karpathy – GPT from scratch',u:'https://www.youtube.com/watch?v=kCc8FmEb1nY'},{l:'Anthropic API Docs',u:'https://docs.anthropic.com/'},{l:'Prompt Engineering Guide',u:'https://www.promptingguide.ai/'},{l:'Hugging Face NLP Course',u:'https://huggingface.co/learn/nlp-course/chapter1/1'}], tip:'💡 LLMs are the hottest area in AI. Even basic API knowledge puts you ahead of 90% of graduates.' },
+  { phase:'4', day:27, title:'Capstone Project: AI Application', tasks:['Build a real AI project — pick one:','→ Sentiment analyser for product reviews (NLP + ML)','→ Image classifier using a pre-trained CNN (Keras)','→ AI chatbot with memory using LangChain + OpenAI API','Push project to GitHub with a README'], links:[{l:'LangChain Quickstart',u:'https://python.langchain.com/docs/get_started/quickstart'},{l:'Hugging Face Sentiment',u:'https://huggingface.co/models?pipeline_tag=text-classification'},{l:'GitHub – Create Repo',u:'https://github.com/new'},{l:'Keras Image Classification',u:'https://keras.io/examples/vision/image_classification_from_scratch/'}], tip:'💡 A real GitHub project is worth 100 certificates. Interviewers will look at your code. Make it clean.' },
+  { phase:'4', day:28, title:'System Design Basics', tasks:['Learn: scalability, load balancing, SQL vs NoSQL, caching, REST APIs','Study designs for: URL shortener, Twitter feed, chat app','Watch Gaurav Sen\'s System Design series (2 episodes today)'], links:[{l:'System Design Primer – GitHub',u:'https://github.com/donnemartin/system-design-primer'},{l:'Gaurav Sen – System Design',u:'https://www.youtube.com/c/GauravSensei/videos'},{l:'Exponent – System Design',u:'https://www.tryexponent.com/courses/system-design'}], tip:'💡 System design is asked at top companies even for junior roles. Start early, not the week before.' },
+  { phase:'4', day:29, title:'Python Interview Prep', tasks:['Top Python interview Qs: decorators, generators, list vs tuple vs set, GIL, memory management','Practice explaining these aloud — record yourself','Solve 5 medium LeetCode problems timed','Write down your biggest weaknesses and fix them'], links:[{l:'Python Interview Qs – Real Python',u:'https://realpython.com/python-interview-questions/'},{l:'InterviewBit – Python',u:'https://www.interviewbit.com/python-interview-questions/'},{l:'LeetCode – Medium',u:'https://leetcode.com/problemset/?difficulty=MEDIUM'}], tip:'💡 Say your solution aloud before coding. Top companies evaluate HOW you think, not just what you produce.' },
+  { phase:'4', day:30, title:'Final Review + Next Steps', tasks:['Compile your GitHub with 3 solid projects','Update LinkedIn: mention Python, Machine Learning, AI, SQL, APIs','Apply to 5 companies today — no waiting for "perfect"','Map out your 3-month plan: more LeetCode + system design + 1 deep ML project'], links:[{l:'Google Careers',u:'https://careers.google.com/'},{l:'Amazon Jobs',u:'https://www.amazon.jobs/en/'},{l:'LinkedIn Jobs – AI/ML',u:'https://www.linkedin.com/jobs/search/?keywords=python+machine+learning'},{l:'NeetCode 150 – Continue DSA',u:'https://neetcode.io/practice'}], tip:'💡 Day 30 is not the finish line. It\'s the launching pad. Top companies come after 3–6 months of this intensity.' }
+];
+
+const phases = {
+  '1': { label:'Phase 1: Python Foundations', days:'Days 1–10', dot:'#1fce8a' },
+  '2': { label:'Phase 2: Data Structures & Algorithms', days:'Days 11–20', dot:'#4fa3f7' },
+  '3': { label:'Phase 3: AI & Machine Learning', days:'Days 21–26', dot:'#9b7ff7' },
+  '4': { label:'Phase 4: Projects & Interview Prep', days:'Days 27–30', dot:'#f5b942' }
+};
+
+let completed = {};
+try { completed = JSON.parse(localStorage.getItem('sp_done') || '{}'); } catch(e){}
+let currentFilter = 'all';
+
+function save() {
+  try { localStorage.setItem('sp_done', JSON.stringify(completed)); } catch(e) {}
+}
+
+function updateProgress() {
+  const n = Object.values(completed).filter(Boolean).length;
+  const pct = Math.round(n / 30 * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = n + ' / 30 days completed';
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+function filterPhase(phase, btn) {
+  currentFilter = phase;
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function render() {
+  const c = document.getElementById('days-container');
+  c.innerHTML = '';
+  let lastPhase = null;
+  days.forEach(d => {
+    if (currentFilter !== 'all' && d.phase !== currentFilter) return;
+    if (d.phase !== lastPhase) {
+      const ph = phases[d.phase];
+      const hdr = document.createElement('div');
+      hdr.className = 'phase-hdr';
+      hdr.innerHTML = `<div class="ph-dot" style="background:${ph.dot}"></div><span class="ph-text" style="color:${ph.dot}">${ph.label}</span><div class="ph-line"></div><span class="ph-days">${ph.days}</span>`;
+      c.appendChild(hdr);
+      lastPhase = d.phase;
+    }
+    const card = document.createElement('div');
+    card.className = 'day-card' + (completed[d.day] ? ' done' : '');
+    card.id = 'card-' + d.day;
+    card.innerHTML = `
+      <div class="day-hdr" onclick="toggle(${d.day}, this)">
+        <span class="day-num" id="num-${d.day}">DAY ${String(d.day).padStart(2,'0')}</span>
+        <span class="day-title">${d.title}</span>
+        <label class="done-check" onclick="event.stopPropagation()">
+          <input type="checkbox" ${completed[d.day]?'checked':''} onchange="markDone(${d.day},this.checked)"> Done
+        </label>
+        <span class="day-hrs">3 hrs</span>
+        <span class="chev">▶</span>
+      </div>
+      <div class="day-body" id="body-${d.day}">
+        <p class="sec-lbl">// tasks</p>
+        <ul class="task-ul">${d.tasks.map(t=>`<li>${t}</li>`).join('')}</ul>
+        <p class="sec-lbl">// resources</p>
+        <div class="links-row">${d.links.map(l=>`<a class="lnk" href="${l.u}" target="_blank">↗ ${l.l}</a>`).join('')}</div>
+        <div class="tip">${d.tip}</div>
+      </div>`;
+    c.appendChild(card);
+  });
+}
+
+function toggle(day, hdr) {
+  const body = document.getElementById('body-' + day);
+  const chev = hdr.querySelector('.chev');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.day-body.open').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.chev.open').forEach(ch => ch.classList.remove('open'));
+  if (!isOpen) { body.classList.add('open'); chev.classList.add('open'); }
+}
+
+function markDone(day, done) {
+  completed[day] = done;
+  document.getElementById('card-' + day).classList.toggle('done', done);
+  save();
+  updateProgress();
+}
+
+render();
+updateProgress();
+</script>
+</body>
+</html>
